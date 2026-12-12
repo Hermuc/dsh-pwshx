@@ -1,14 +1,20 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { RULES, check, selftest, formatHits } from "../lib/core/pscheck.js";
+import { RULES, check, run, formatHits } from "../lib/core/pscheck.js";
+import { SELFTEST_CASES } from "./fixtures/pscheck-selftest.js";
 
 test("rule table size is 23", () => {
   assert.equal(RULES.length, 23);
 });
 
 test("selftest: all 77 upstream cases pass", () => {
-  assert.equal(selftest(), 0);
+  assert.equal(SELFTEST_CASES.length, 77);
+  for (const c of SELFTEST_CASES) {
+    const got = run(c.cmd).map((r) => r.id).sort().join(",");
+    const want = c.expect.slice().sort().join(",");
+    assert.equal(got, want, c.label + ": got=[" + got + "] want=[" + want + "]");
+  }
 });
 
 test("bare npm is blocking (R10)", () => {

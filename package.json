@@ -1,6 +1,6 @@
 {
   "name": "dsh-pwshx",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "DeepSeek Harness 的单一 PowerShell 执行入口：pwsh_safe 提供 auto-fix、坑位检查、danger-gate、base64、前台/后台任务与沙箱升级；官方 pwsh 可隐藏，运行时检测/gate/UTF-8 代码页保障内置。",
   "type": "module",
   "main": "lib/index.js",
@@ -18,11 +18,11 @@
     "client.js",
     "locale",
     "cordis.patch.yml",
+    "scripts",
     "README.md",
     "CHANGELOG.md",
     "LICENSE",
-    "NOTICE",
-    "docs"
+    "NOTICE"
   ],
   "dsh": {
     "bundle": {
@@ -46,7 +46,10 @@
     "@deepseek-ai/dsh-sandbox": ">=0.2.1"
   },
   "engines": {
-    "dsh": ">=0.2.1-rc.3 <0.3.0-0"
+    "dsh": ">=0.2.1-rc.3 <0.3.0-0 || ^0.3.0-alpha.1"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
   },
   "license": "MIT",
   "icon": "./icon.svg"

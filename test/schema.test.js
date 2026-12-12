@@ -7,9 +7,9 @@ test("OUTPUT_SCHEMA is a supported JSON schema", () => {
   assertSupportedJsonSchema(OUTPUT_SCHEMA);
 });
 
-test("OUTPUT_SCHEMA covers foreground and background unions", () => {
+test("OUTPUT_SCHEMA covers foreground, background and promoted unions", () => {
   assert.ok(Array.isArray(OUTPUT_SCHEMA.oneOf));
-  assert.equal(OUTPUT_SCHEMA.oneOf.length, 2);
+  assert.equal(OUTPUT_SCHEMA.oneOf.length, 3);
 });
 
 test("SANDBOX_PARAMETERS defines sandbox_permissions and justification", () => {
